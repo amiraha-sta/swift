@@ -1,0 +1,116 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+
+use App\Models\Verified;
+
+class routeTest extends TestCase
+{
+    /**
+     * A basic feature test example.
+     *
+     * @return void
+     */
+
+    public function testFailAuth(){
+
+        $token = "";
+        $appID = "";
+
+        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+                            ->withHeader('appID', $appID)
+                            ->post('/api/general');
+
+        $response->assertStatus(401);
+
+    }
+
+    public function testRoutePassGeneral(){
+
+        $token = "8TuASCLKmY8ONOW2rxb7oLF9p8aptbwyURwVOox9M0mq6ek8F9o4PwZGLMYz";
+        $appID = "hG4wk";
+
+        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+                            ->withHeader('appID', $appID)
+                            ->post('/api/general',[
+                                "email" => "testing@email.com",
+                                "app" => "testing"
+                            ]);
+
+        $response->assertStatus(200);
+
+    }
+
+    public function testRoutePassGeneralMass(){
+
+        $token = "8TuASCLKmY8ONOW2rxb7oLF9p8aptbwyURwVOox9M0mq6ek8F9o4PwZGLMYz";
+        $appID = "hG4wk";
+        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+                            ->withHeader('appID', $appID)
+                            ->post('/api/generalMass',[
+                                "emailList" => [
+                                    "test1@email.com",
+                                    "test2@email.com",
+                                    "test3@email.com"
+                                ],
+                                "app" => "testing"
+                            ]);
+
+        $response->assertStatus(200);
+
+    }
+
+    public function testGetHomeRoute(){
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+
+
+    public function testPassLogin(){
+        $response = $this->post('/',[
+            "username" => config('app.govUsername'),
+            "password" => config('app.govPassword')
+        ]);
+
+        $response->assertStatus(200);
+    }
+
+    public function testFailLogin(){
+        $response = $this->post('/',[
+            "username" => "",
+            "password" => ""
+        ]);
+
+        $response->assertStatus(401);
+    }
+
+    public function testRouteRegister(){
+        $username = config('app.govUsername'); 
+        $password = config('app.govPassword'); 
+
+        session(['NAME' => $username]);
+        session(['PASSWORD' => $password]);
+
+        $verifiedApps = Verified::all();
+
+        $view = $this->view('main', ['verifiedApps' => $verifiedApps, 'user' => strtoupper($username), 'count' => $verifiedApps->count()]);
+
+        $view->assertSee(strtoupper(config('app.govUsername')));
+    }
+
+    public function testRouteStore(){
+        $username = config('app.govUsername');
+        $password = config('app.govPassword'); 
+
+        session(['NAME' => $username]);
+        session(['PASSWORD' => $password]);
+        $response = $this->post('/home',["appName" => "testing"]);
+
+        $response->assertStatus(200);
+    }
+}
