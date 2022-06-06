@@ -100,9 +100,15 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
-        'testing' => [
+        'schedule' => [
             'driver' => 'single',
-            'path' => storage_path('logs/tests.log'),
+            'path' => storage_path('logs/scheduled.log'),
+            'level' => 'debug',
+        ],
+
+        'test' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/test.log'),
             'level' => 'debug',
         ],
     ],
