@@ -12,7 +12,7 @@ services:
   emailapi:
     build: .
     ports:
-      - '8083:8083'
+      - '8083:80'
 volumes:
   cache:
     driver: local
