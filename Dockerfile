@@ -7,7 +7,7 @@ FROM php:8.0-apache-buster as production
 ENV APP_ENV=development
 ENV APP_DEBUG=true
 
-RUN apt-get ldb-dev libldap openldap-dev && \
+RUN apt-get install ldb-dev libldap openldap-dev && \
     docker-php-ext-configure opcache --enable-opcache && \
     docker-php-ext-install pdo pdo_mysql && \
     docker-php-ext-configure pcntl --enable-pcntl && \
