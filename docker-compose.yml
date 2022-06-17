@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  emailapi_redis:
+    image: redis:6.2-alpine
+    restart: always
+    ports:
+      - '6379:6379'
+    command: redis-server --save 20 1 --loglevel warning --requirepass eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
+    volumes: 
+      - cache:/data
+
+  emailapi:
+    build: .
+    ports:
+      - '8083:8083'
+volumes:
+  cache:
+    driver: local
