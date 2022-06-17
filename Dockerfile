@@ -10,8 +10,7 @@ ENV APP_DEBUG=true
 RUN apt-get update && \
     apt-get install libldap2-dev -y && \
     docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ && \
-    docker-php-ext-install ldap
-    docker-php-ext-install pdo pdo_mysql && \
+    docker-php-ext-install ldap pdo pdo_mysql && \
     docker-php-ext-configure pcntl --enable-pcntl
 #COPY docker/php/conf.d/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 
