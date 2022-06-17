@@ -10,7 +10,8 @@ ENV APP_DEBUG=true
 RUN docker-php-ext-configure opcache --enable-opcache && \
     docker-php-ext-install pdo pdo_mysql && \
     docker-php-ext-configure pcntl --enable-pcntl && \
-    docker-php-extensions ldap
+    docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ && \
+    docker-php-ext-install ldap
 #COPY docker/php/conf.d/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 
 COPY --from=build /app /var/www/html
