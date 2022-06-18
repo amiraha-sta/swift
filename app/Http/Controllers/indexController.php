@@ -109,7 +109,7 @@ class indexController extends Controller
                     try{
                         $userDN = $entries[0]["name"][0];
                     }catch(\Exception $e){
-                        return response()->json(['success' => 'Incorrect username or password'],401);
+                        return response()->json(['success' => 'Incorrect username or password', 'error' => $e],401);
                     }
 
                     
@@ -122,7 +122,7 @@ class indexController extends Controller
                             return response()->json(['success' => 'Success']);
                         }
                     }catch(\Exception $e){
-                        return response()->json(['success' => 'Incorrect username or password'],401);
+                        return response()->json(['success' => 'Incorrect username or password', 'error' => $e],401);
                     }
 
                    
@@ -132,7 +132,7 @@ class indexController extends Controller
                     return response()->json(['success' => '*Admin bind failure'],400);
                 }
             }catch(\Exception $e){
-                return response()->json(['success' => 'Incorrect username or password'],401);
+                return response()->json(['success' => 'Incorrect username or password', 'error' => $e],401);
             }
         }else{
             return response()->json(['success' => 'ldap connection failed'],400);
