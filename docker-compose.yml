@@ -15,7 +15,9 @@ services:
       - '8083:80'
 
   emailapiswift:
-    build: ../swift_plus
+    build:
+      context: .
+      dockerfile: ../swift_plus/Dockerfile
     ports:
       - '8060:3000'
 volumes:
