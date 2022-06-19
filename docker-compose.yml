@@ -9,15 +9,15 @@ services:
     volumes: 
       - cache:/data
 
-  emailapi:
+  backend_api:
     build: .
     ports:
       - '8083:80'
 
-  emailapiswift:
+  frontend:
     build:
-      context: .
-      dockerfile: ../swift_plus/Dockerfile
+      context: ..
+      dockerfile: ./swift_plus/Dockerfile
     ports:
       - '8060:3000'
 volumes:
