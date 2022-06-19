@@ -15,9 +15,7 @@ services:
       - '8083:80'
 
   frontend:
-    build:
-      context: ..
-      dockerfile: ./swift_plus/Dockerfile
+    build: /home/swift_plus
     ports:
       - '8060:3000'
 volumes:
