@@ -14,6 +14,8 @@ use Illuminate\Http\File;
 use App\Models\Verified;
 use App\Models\Swift_Plus;
 
+use LdapRecord\Connection;
+
 
 class indexController extends Controller
 {
@@ -93,7 +95,7 @@ class indexController extends Controller
         $baseDN = "OU=ICT Unit,OU=MYDNS,dc=m21,dc=gov,dc=local";
 
         $ldap_con = ldap_connect("172.16.21.161") or die("Could not connect to LDAP server."); //Server Name
-        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
+        /*ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
         ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
 
         if($ldap_con){
@@ -136,7 +138,33 @@ class indexController extends Controller
             }
         }else{
             return response()->json(['success' => 'ldap connection failed'],400);
+        }*/
+
+        $connection = new Connection([
+            // Mandatory Configuration Options
+            'hosts'            => ['172.16.21.161'],
+            'base_dn'          => $baseDN,
+            'username'         => $ldapaprn,
+            'password'         => $password,
+        
+            // Optional Configuration Options
+            'port'             => 389,
+            'use_ssl'          => false,
+            'use_tls'          => false,
+        
+        ]);
+        
+        try {
+            $connection->connect();
+            session(['NAME' => $username]);
+            session(['PASSWORD' => $password]);
+            return response()->json(['success' => 'Success']);
+        } catch (\LdapRecord\Auth\BindException $e) {
+            $error = $e->getDetailedError();
+        
+            return response()->json(['success' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()]);
         }
+
     }
 
     public function index(){

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use LdapRecord\Connection;
 
 class authUser
 {
@@ -24,7 +25,7 @@ class authUser
         if($username != '' || $password != ''){
             $baseDN = "OU=ICT Unit,OU=MYDNS,dc=m21,dc=gov,dc=local";
 
-            $ldap_con = ldap_connect("172.16.21.161") or die("Could not connect to LDAP server."); //Server Name
+            /*$ldap_con = ldap_connect("172.16.21.161") or die("Could not connect to LDAP server."); //Server Name
             ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
             ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
 
@@ -55,6 +56,30 @@ class authUser
                 }catch(\Exception $e){
                     return redirect('/');
                 }
+            }*/
+
+
+            $connection = new Connection([
+                // Mandatory Configuration Options
+                'hosts'            => ['172.16.21.161'],
+                'base_dn'          => $baseDN,
+                'username'         => $ldapaprn,
+                'password'         => $password,
+            
+                // Optional Configuration Options
+                'port'             => 389,
+                'use_ssl'          => false,
+                'use_tls'          => false,
+            
+            ]);
+            
+            try {
+                $connection->connect();
+                
+            } catch (\LdapRecord\Auth\BindException $e) {
+                $error = $e->getDetailedError();
+            
+                //log
             }
 
             
