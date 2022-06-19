@@ -1,6 +1,10 @@
 FROM composer:2.0 as build
 COPY . /app/
-RUN composer update && composer install --prefer-dist --optimize-autoloader --no-interaction
+RUN apt-get update && \
+    apt-get install vim libldap-common libldap2-dev -y && \
+    docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ && \
+    docker-php-ext-install ldap pdo pdo_mysql && \
+    composer update && composer install --prefer-dist --optimize-autoloader --no-interaction
 
 FROM php:8.0-apache-buster as production
 
