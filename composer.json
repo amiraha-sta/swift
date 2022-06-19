@@ -31,7 +31,8 @@
         "sort-packages": true,
         "platform": {
             "ext-pcntl": "8.0",
-            "ext-posix": "8.0"
+            "ext-posix": "8.0",
+            "ext-ldap": "8.0"
           }
     },
     "extra": {
