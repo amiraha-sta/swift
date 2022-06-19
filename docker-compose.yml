@@ -14,11 +14,11 @@ services:
     ports:
       - '8083:80'
 
-  #frontend:
-    #build:
-      #context: /home/swift_plus
-    #ports:
-      #- '8060:3000'
+  frontend:
+    build:
+      context: ../swift_plus
+    ports:
+      - '8060:3000'
 volumes:
   cache:
     driver: local
