@@ -33,9 +33,19 @@
                         <div class = "col-4 d-flex justify-content-center align-items-center">
                         <label class = "typeSelection">{{$user}}</label>
                         </div>
-                        <div class = "col-4 d-flex justify-content-end align-items-center">
-                            <button class="btn btn-secondary logout text-center" id="logout">logout</button>
+                        <div class="col-4 d-flex align-items-center">
+                            <div class="row w-100 m-0 p-0 d-flex justify-content-end align-items-center">
+                                <div class="col-6">
+                                    <button class="btn btn-secondary logout text-center" id="dashboard">dashboard</button>
+                                </div>
+                                <div class="col-6">
+                                    <button class="btn btn-secondary logout text-center" id="logout">logout</button>
+                                </div>
+                            </div>
                         </div>
+                        <!-- <div class = "col-4 d-flex justify-content-end align-items-center">
+                            <button class="btn btn-secondary logout text-center" id="logout">logout</button>
+                        </div> -->
                         
                     </div>
 <hr/>
@@ -143,6 +153,10 @@
 
             $('#logout').on('click', function(event) {
                 window.location.href = "{{route('index')}}";
+            });
+
+            $('#dashboard').on('click', function(event) {
+                window.location.href = "/horizon";
             });
 
             $('#submit').on('click', function(event) {
