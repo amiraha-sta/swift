@@ -298,15 +298,17 @@ class indexController extends Controller
             }
         }
         $attachments = $data['attachments'];
-        foreach($attachments as $attachment){
-            if($attachment !== null){
-                $name = $attachment->getClientOriginalName();
-                $path = $attachment->path();
-                Storage::putFileAs('public', new File($path), $name);
-                $filePath = Storage::disk('public')->path($name);
-                array_push($attachmentList,$filePath);
-            }    
-            
+        if($attachments != null){
+            foreach($attachments as $attachment){
+                if($attachment !== null){
+                    $name = $attachment->getClientOriginalName();
+                    $path = $attachment->path();
+                    Storage::putFileAs('public', new File($path), $name);
+                    $filePath = Storage::disk('public')->path($name);
+                    array_push($attachmentList,$filePath);
+                }    
+                
+            }
         }
 
         $details = [
