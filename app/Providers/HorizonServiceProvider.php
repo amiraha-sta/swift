@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Gate;
 use Laravel\Horizon\Horizon;
 use Laravel\Horizon\HorizonApplicationServiceProvider;
 
+use LdapRecord\Connection;
+
+
 class HorizonServiceProvider extends HorizonApplicationServiceProvider
 {
     /**
@@ -37,7 +40,41 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
             /* return in_array($user->email, [
                 //
             ]); */
-            return true;
+
+            $username = session('NAME');
+            $password = session('PASSWORD');
+
+            $ldapaprn = 'm21\\'.$username;
+
+            if($username != '' || $password != ''){
+                $baseDN = "OU=ICT Unit,OU=MYDNS,dc=m21,dc=gov,dc=local";
+                $connection = new Connection([
+                    // Mandatory Configuration Options
+                    'hosts'            => ['172.16.21.161'],
+                    'base_dn'          => $baseDN,
+                    'username'         => $ldapaprn,
+                    'password'         => $password,
+                
+                    // Optional Configuration Options
+                    'port'             => 389,
+                    'use_ssl'          => false,
+                    'use_tls'          => false,
+                
+                ]);
+                
+                try {
+                    $connection->connect();
+                    return true;
+                } catch (\LdapRecord\Auth\BindException $e) {
+                    $error = $e->getDetailedError();
+                
+                    //log
+                }
+            }else{
+                abort(403);
+            }
+
+           
         });
     }
 }
