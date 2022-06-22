@@ -179,7 +179,7 @@ pipeline{
                         sh "sudo docker compose -f ${MASTER_COMPOSE} down --rmi 'all'"
                         sh "sudo git -C ${MASTER_LOCATION} pull ${GIT_REPO} master"
                     } else {
-                        sh "sudo mkdir ${MASTER_LOCATION}"
+                        sh "sudo mkdir -p ${MASTER_LOCATION}"
                         sh "sudo git -C ${MASTER_LOCATION} init"
                         sh "sudo git -C ${MASTER_LOCATION} pull ${GIT_REPO} master"
 
@@ -189,7 +189,7 @@ pipeline{
                         if(res2=='1'){
                             sh "sudo git -C ${MASTER_LOCATION_PLUS} pull ${GIT_REPO_PLUS} master"
                         }else{
-                            sh "sudo mkdir ${MASTER_LOCATION_PLUS}"
+                            sh "sudo mkdir -p ${MASTER_LOCATION_PLUS}"
                             sh "sudo git -C ${MASTER_LOCATION_PLUS} init"
                             sh "sudo git -C ${MASTER_LOCATION_PLUS} pull ${GIT_REPO_PLUS} master"
                         }
