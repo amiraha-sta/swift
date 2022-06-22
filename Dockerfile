@@ -4,7 +4,7 @@ RUN composer update && composer install --prefer-dist --optimize-autoloader --no
 
 FROM php:8.0-apache-buster as production
 
-ENV APP_ENV=local
+ENV APP_ENV=development
 ENV APP_DEBUG=true
 
 RUN apt-get update && \
@@ -16,9 +16,10 @@ RUN apt-get update && \
 
 COPY --from=build /app /var/www/html
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
-COPY .env.dev /var/www/html/.env
+COPY .env.prod /var/www/html/.env
 
 RUN php artisan config:cache && \
+    php artisan route:cache && \
     chmod 777 -R /var/www/html/storage/ && \
     chown -R www-data:www-data /var/www/ && \
     a2enmod rewrite
