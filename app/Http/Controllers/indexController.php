@@ -10,6 +10,7 @@ use App\Jobs\emailDispatchError;
 use App\Jobs\emailDispatchSwift;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\File;
+use Illuminate\Support\Facades\Log;
 
 use App\Models\Verified;
 use App\Models\Swift_Plus;
@@ -37,8 +38,9 @@ class indexController extends Controller
         try{
             Verified::destroy($appSelection);
         }catch(\Exception $e){
+            Log::channel('action_request')->info('Error: '.$e); 
             return response()->json(['success' => false, 'message' => "ED1"]);  
-            //log error in action request file  
+            
         }
 
         return response()->json(['success' => true]);    
@@ -72,7 +74,7 @@ class indexController extends Controller
         try{
             $newVerifiedApps->save();
         }catch(\Exception $e){
-            //log error in action request file
+            Log::channel('action_request')->info('Error: '.$e); 
             return response()->json(['success' => false, 'message' => "ES1"],400);   
         }
 
@@ -96,52 +98,6 @@ class indexController extends Controller
 
         $baseDN = "OU=ICT Unit,OU=MYDNS,dc=m21,dc=gov,dc=local";
 
-        /*$ldap_con = ldap_connect("172.16.21.161") or die("Could not connect to LDAP server."); //Server Name
-        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
-        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
-
-        if($ldap_con){
-            //EL1
-            try{
-                if(ldap_bind($ldap_con, $ldapaprn, $password)){
-                
-                    $filter = '(sAMAccountName='.$username.')';
-                    $attributes = array("name", "telephonenumber", "mail", "samaccountname");
-                    $result = ldap_search($ldap_con, $baseDN, $filter, $attributes);
-
-                    $entries = ldap_get_entries($ldap_con, $result);
-                    try{
-                        $userDN = $entries[0]["name"][0];
-                    }catch(\Exception $e){
-                        return response()->json(['success' => 'Incorrect username or password', 'error' => $e->getMessage()],401);
-                    }
-
-                    
-                    try{
-                        if(ldap_bind($ldap_con, $userDN, $password)){
-
-                        
-                            session(['NAME' => $username]);
-                            session(['PASSWORD' => $password]);
-                            return response()->json(['success' => 'Success']);
-                        }
-                    }catch(\Exception $e){
-                        return response()->json(['success' => 'Incorrect username or password', 'error' => $e->getMessage()],401);
-                    }
-
-                   
-                    
-                }else{
-                    //Error Handling
-                    return response()->json(['success' => '*Admin bind failure'],400);
-                }
-            }catch(\Exception $e){
-                return response()->json(['success' => 'Incorrect username or password', 'error' => $e->getMessage()],401);
-            }
-        }else{
-            return response()->json(['success' => 'ldap connection failed'],400);
-        }*/
-
         $connection = new Connection([
             // Mandatory Configuration Options
             'hosts'            => ['172.16.21.161'],
@@ -163,7 +119,7 @@ class indexController extends Controller
             return response()->json(['success' => 'Success']);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
-            //log error in ldap file
+            Log::channel('ldap')->info('Error: '.$e); 
             return response()->json(['success' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()]);
         }
 
@@ -214,7 +170,7 @@ class indexController extends Controller
         try{
             emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay(10);
         }catch(\Exception $e){
-            //log error in action request file
+            Log::channel('action_request')->info('Error: '.$e); 
             $subject = $app.' Email Error';
             $title = 'There has been a '.$app.' error';
             $body = "Error: ". $e;
@@ -268,7 +224,7 @@ class indexController extends Controller
             try{
                 emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay($count);
             }catch(\Exception $e){
-                //log error in action request file
+                Log::channel('action_request')->info('Error: '.$e); 
                 $subject = $app.' Email Error';
                 $title = 'There has been a '.$app.' error';
                 $body = "Error: ". $e;
@@ -327,7 +283,7 @@ class indexController extends Controller
         
         
         }catch(\Exception $e){
-            //log error in action request file
+            Log::channel('action_request')->info('Error: '.$e); 
             $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
             $subject = 'MYDNS SWIFT PLUS error';
             $title = 'There has been an error in the application';
@@ -355,9 +311,6 @@ class indexController extends Controller
         $password = $data['password'];
 
         $ldapaprn = "m21\\".$username;
-
-/*         return response()->json(['success' => false, 'message' => 'Incorrect username or password3', 'username' => $username, 'password' => $password, 'ldap' => $ldapaprn],401);
- */
 
         $baseDN = "OU=ICT Unit,OU=MYDNS,dc=m21,dc=gov,dc=local";
 
@@ -388,58 +341,11 @@ class indexController extends Controller
             return response()->json(['success' => true, 'token' => $random, 'username' => $username]);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
+            Log::channel('ldap')->info('Error: '.$e); 
             return response()->json(['success' => false, 'message' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()],401);
             //log error in ldap file
         }
 
-        /*$ldap_con = ldap_connect("172.16.21.161") or die("Could not connect to LDAP server."); //Server Name
-        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
-        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
-
-        if($ldap_con){
-            //EL1
-            try{
-                if(ldap_bind($ldap_con, $ldapaprn, $password)){
-                
-                    $filter = '(sAMAccountName='.$username.')';
-                    $attributes = array("name", "telephonenumber", "mail", "samaccountname");
-                    $result = ldap_search($ldap_con, $baseDN, $filter, $attributes);
-
-                    $entries = ldap_get_entries($ldap_con, $result);
-                    try{
-                        $userDN = $entries[0]["name"][0];
-                    }catch(\Exception $e){
-                        return response()->json(['success' => false, 'message' => 'Incorrect username or password'],401);
-                    }
-
-                    
-                    try{
-                        if(ldap_bind($ldap_con, $userDN, $password)){
-
-                            $random = Str::random(60);
-                            $newToken = new Swift_Plus();
-                            $newToken->username = $username;
-                            $newToken->token = $random;
-                            $newToken->save();
-
-                            return response()->json(['success' => true, 'token' => $random, 'username' => $username]);
-                        }
-                    }catch(\Exception $e){
-                        return response()->json(['success' => false, 'message' => 'Incorrect username or password'],401);
-                    }
-
-                   
-                    
-                }else{
-                    //Error Handling
-                    return response()->json(['success' => false, 'message' => '*Admin bind failure'],400);
-                }
-            }catch(\Exception $e){
-                return response()->json(['success' => false, 'message' => 'Incorrect username or password'],401);
-            }
-        }else{
-            return response()->json(['success' => false, 'message' => 'ldap connection failed'],400);
-        }*/
     }
 
     public function verify(Request $request){

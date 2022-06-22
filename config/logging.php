@@ -106,9 +106,15 @@ return [
             'level' => 'debug',
         ],
 
-        'test' => [
+        'action_request' => [
             'driver' => 'single',
-            'path' => storage_path('logs/test.log'),
+            'path' => storage_path('logs/action_request.log'),
+            'level' => 'debug',
+        ],
+
+        'ldap' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/ldap.log'),
             'level' => 'debug',
         ],
     ],
