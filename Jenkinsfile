@@ -266,7 +266,7 @@ pipeline{
                 }
                 
                 if (env.BRANCH_NAME === 'master'){
-                    if(${currentBuild.currentResult} === "FAILURE"){
+                    if(currentBuild.currentResult === "FAILURE"){
                         sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
                         echo 'master cleanup'        
                     }  
