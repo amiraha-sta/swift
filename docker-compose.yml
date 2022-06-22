@@ -21,6 +21,8 @@ services:
       - swift-network
     depends_on:
       - "emailapi_redis"
+    volumes:
+      - /var/lib/swift_api:/var/www/html
 
   frontend:
     container_name: swift_frontend
