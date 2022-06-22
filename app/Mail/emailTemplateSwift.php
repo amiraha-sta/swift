@@ -50,6 +50,9 @@ class emailTemplateSwift extends Mailable
             
             return $message;
         }else{
+            $this->withSwiftMessage(function ($message) {
+                $message->attachments = "empty"; 
+            });
             return $message;
         }
 
