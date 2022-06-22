@@ -245,12 +245,6 @@ pipeline{
         failure {
             emailext body: '${DEFAULT_CONTENT}',to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
             echo 'build failed'
-            script{
-                if (env.BRANCH_NAME === 'master'){
-                    sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
-                    echo 'master cleanup'          
-                }
-            }
         }
 
         aborted {
@@ -269,6 +263,13 @@ pipeline{
                 if (env.BRANCH_NAME != 'master'){
                     sh "sudo docker compose down --rmi 'all'"  
                     echo 'unmounted'          
+                }
+                
+                if (env.BRANCH_NAME === 'master'){
+                    if(${currentBuild.currentResult} === "FAILURE"){
+                        sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
+                        echo 'master cleanup'        
+                    }  
                 }
             }
             
