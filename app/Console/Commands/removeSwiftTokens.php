@@ -39,7 +39,7 @@ class removeSwiftTokens extends Command
      */
     public function handle()
     {
-        Log::channel('action_request')->info('Inside'); 
+
         $swiftTokens = Swift_Plus::all();
         foreach($swiftTokens as $swiftToken){
            $diff = now()->diffInDays($swiftToken->created_at); 

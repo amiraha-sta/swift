@@ -25,8 +25,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        /* $schedule->command('token:removeSwift')->daily(); */
-        $schedule->command('token:removeSwift')->everyMinute();
+        $schedule->command('token:removeSwift')->daily();
         $schedule->command('retry:failed')->daily();
     }
 
