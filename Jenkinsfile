@@ -265,7 +265,7 @@ pipeline{
                     echo 'unmounted'          
                 }
                 
-                if (env.BRANCH_NAME === 'master'){
+                if (env.BRANCH_NAME == 'master'){
                     if(currentBuild.currentResult === "FAILURE"){
                         sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
                         echo 'master cleanup'        
