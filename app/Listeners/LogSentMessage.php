@@ -27,7 +27,8 @@ class LogSentMessage
      */
     public function handle(MessageSent $event)
     {
-        if($data = $event->message->attachments){
+        if($event->message->attachments){
+            $data = $event->message->attachments;
             File::delete($data);
         }
     }
