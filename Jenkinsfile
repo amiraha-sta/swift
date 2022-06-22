@@ -245,6 +245,12 @@ pipeline{
         failure {
             emailext body: '${DEFAULT_CONTENT}',to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
             echo 'build failed'
+            script{
+                if (env.BRANCH_NAME === 'master'){
+                    sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
+                    echo 'master cleanup'          
+                }
+            }
         }
 
         aborted {
