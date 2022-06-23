@@ -220,6 +220,7 @@ class indexController extends Controller
         $contact = "xxx-xxxx";
 
         $count = 10;
+        $app = $data['app'];
         foreach($emailList as $email){
             try{
                 emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay($count);
