@@ -73,6 +73,15 @@ class routeTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function testFailLogin(){
+        $response = $this->post('/',[
+            "username" => "",
+            "password" => ""
+        ]);
+
+        $response->assertStatus(401);
+    }
+
 
     public function testPassLogin(){
         $response = $this->post('/',[
@@ -81,15 +90,6 @@ class routeTest extends TestCase
         ]);
 
         $response->assertStatus(200);
-    }
-
-    public function testFailLogin(){
-        $response = $this->post('/',[
-            "username" => "",
-            "password" => ""
-        ]);
-
-        $response->assertStatus(401);
     }
 
     public function testRouteRegister(){
@@ -117,9 +117,9 @@ class routeTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function testSwiftPlusWithAttachments(){
+    /* public function testSwiftPlusWithAttachments(){
         $this->withoutMiddleware();
-        
+
         $file1 = new File(Storage::path('tests/test1.txt'));
         $file2 = new File(Storage::path('tests/test2.txt'));
 
@@ -139,7 +139,7 @@ class routeTest extends TestCase
                             ]);
 
         $response->assertStatus(200);
-    }
+    } */
 
 
     public function testSwiftPlusWithoutAttachments(){
