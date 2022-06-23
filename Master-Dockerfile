@@ -1,11 +1,11 @@
 FROM composer:2.0 as build
 COPY . /app/
-RUN composer update && composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+RUN composer update && composer install --prefer-dist --optimize-autoloader --no-interaction
 
 FROM php:8.0-apache-buster as production
 
-ENV APP_ENV=production
-ENV APP_DEBUG=false
+ENV APP_ENV=local
+ENV APP_DEBUG=true
 
 RUN apt-get update && \
     apt-get install vim redis libldap-common libldap2-dev -y && \

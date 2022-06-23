@@ -39,11 +39,11 @@ class indexController extends Controller
             Verified::destroy($appSelection);
         }catch(\Exception $e){
             Log::channel('action_request')->info('Error: '.$e); 
-            return response()->json(['success' => false, 'message' => "ED1"]);  
+            return response()->json(['success' => false, 'message' => "ED1"],400);  
             
         }
 
-        return response()->json(['success' => true]);    
+        return response()->json(['success' => true],200);    
     }
 
 
@@ -116,11 +116,11 @@ class indexController extends Controller
             $connection->connect();
             session(['NAME' => $username]);
             session(['PASSWORD' => $password]);
-            return response()->json(['success' => 'Success']);
+            return response()->json(['success' => 'Success'],200);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
             Log::channel('ldap')->info('Error: '.$e); 
-            return response()->json(['success' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()]);
+            return response()->json(['success' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()],401);
         }
 
     }
@@ -279,7 +279,7 @@ class indexController extends Controller
                 //Mail::to(strval($emails))->send(new emailTemplate_plus($details,$subject,$attachmentList));
             }
             
-            return response()->json(['success' => true,'message' => 'success']);
+            return response()->json(['success' => true,'message' => 'success'],200);
         
         
         }catch(\Exception $e){
@@ -292,7 +292,7 @@ class indexController extends Controller
 
             emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay(15);
             
-            return response()->json(['success' => false,'message' => 'There has been an error in your request, please see the dedicated email for more details.']);
+            return response()->json(['success' => false,'message' => 'There has been an error in your request, please see the dedicated email for more details.'],400);
         }
         
     }
@@ -338,7 +338,7 @@ class indexController extends Controller
             $newToken->token = $random;
             $newToken->save();
 
-            return response()->json(['success' => true, 'token' => $random, 'username' => $username]);
+            return response()->json(['success' => true, 'token' => $random, 'username' => $username],200);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
             Log::channel('ldap')->info('Error: '.$e); 
@@ -363,12 +363,12 @@ class indexController extends Controller
             try{
                 Swift_Plus::destroy($verified->id);
             }catch(\Exception $e){
-                return response()->json(['success' => false, 'message' => "RT1"]);    
+                return response()->json(['success' => false, 'message' => "RT1"],400);    
             }
         }
         
 
-        return response()->json(['success' => true]);
+        return response()->json(['success' => true],200);
 
     }
 
