@@ -344,7 +344,7 @@ class indexController extends Controller
             $error = $e->getDetailedError();
             Log::channel('ldap')->info('Error: '.$e); 
             return response()->json(['success' => false, 'message' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()],401);
-            //log error in ldap file
+            
         }
 
     }

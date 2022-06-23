@@ -4,7 +4,10 @@ namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
+
 
 use App\Models\Verified;
 
@@ -110,6 +113,48 @@ class routeTest extends TestCase
         session(['NAME' => $username]);
         session(['PASSWORD' => $password]);
         $response = $this->post('/home',["appName" => "testing"]);
+
+        $response->assertStatus(200);
+    }
+
+    public function testSwiftPlusWithAttachments(){
+        $file1 = new File(Storage::path('public/test1.txt'));
+        $file2 = new File(Storage::path('public/test2.txt'));
+
+        $response = $this->post('/api/swift_plus',[
+                                "subject" => "test subject",
+                                "title" => "test title",
+                                "body" => "test body",
+                                "attachments" => [
+                                    $file1,
+                                    $file2
+                                ],
+                                "emailList" => [
+                                    "test1@email.com",
+                                    "test2@email.com",
+                                    "test3@email.com"
+                                ],
+                            ]);
+
+        $response->assertStatus(200);
+    }
+
+
+    public function testSwiftPlusWithoutAttachments(){
+        $file1 = new File(Storage::path('public/test1.txt'));
+        $file2 = new File(Storage::path('public/test2.txt'));
+
+        $response = $this->post('/api/swift_plus',[
+                                "subject" => "test subject",
+                                "title" => "test title",
+                                "body" => "test body",
+                                "attachments" => [],
+                                "emailList" => [
+                                    "test1@email.com",
+                                    "test2@email.com",
+                                    "test3@email.com"
+                                ],
+                            ]);
 
         $response->assertStatus(200);
     }
