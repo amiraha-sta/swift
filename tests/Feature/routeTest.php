@@ -75,8 +75,8 @@ class routeTest extends TestCase
 
     public function testFailLogin(){
         $response = $this->post('/',[
-            "username" => null,
-            "password" => null
+            "username" => "this",
+            "password" => "is"
         ]);
 
         $response->assertStatus(401);
@@ -143,6 +143,8 @@ class routeTest extends TestCase
 
 
     public function testSwiftPlusWithoutAttachments(){
+        $this->withoutMiddleware();
+
         $file1 = new File(Storage::path('tests/test1.txt'));
         $file2 = new File(Storage::path('tests/test2.txt'));
 
