@@ -1,16 +1,16 @@
 version: '3.8'
 services:
-  emailapi_redis:
-    container_name: swift_redis
-    image: redis:6.2-alpine
-    restart: always
-    ports:
-      - '6380:6379'
+  #emailapi_redis:
+  #  container_name: swift_redis
+  #  image: redis:6.2-alpine
+  #  restart: always
+  #  ports:
+  #    - '6380:6379'
     #command: redis-server --save 20 1 --loglevel warning --requirepass eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
-    volumes:
-      - /var/lib/redis_container:/data
-    networks:
-      - swift-network
+  #  volumes:
+  #    - /var/lib/redis_container:/data
+  #  networks:
+  #    - swift-network
 
   backend_api:
     container_name: swift_backend_api
@@ -22,12 +22,12 @@ services:
     depends_on:
       - "emailapi_redis"
 
-  frontend:
-    container_name: swift_frontend
-    build:
-      context: ../swift_plus
-    ports:
-      - '8060:3000'
+  #frontend:
+  #  container_name: swift_frontend
+  #  build:
+  #    context: ../swift_plus
+  #  ports:
+  #    - '8060:3000'
 volumes:
   cache:
     driver: local
