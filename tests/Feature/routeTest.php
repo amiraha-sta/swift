@@ -118,6 +118,8 @@ class routeTest extends TestCase
     }
 
     public function testSwiftPlusWithAttachments(){
+        $this->withoutMiddleware();
+        
         $file1 = new File(Storage::path('tests/test1.txt'));
         $file2 = new File(Storage::path('tests/test2.txt'));
 
