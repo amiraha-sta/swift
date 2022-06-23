@@ -118,8 +118,8 @@ class routeTest extends TestCase
     }
 
     public function testSwiftPlusWithAttachments(){
-        $file1 = new File(Storage::path('public/test1.txt'));
-        $file2 = new File(Storage::path('public/test2.txt'));
+        $file1 = new File(Storage::path('tests/test1.txt'));
+        $file2 = new File(Storage::path('tests/test2.txt'));
 
         $response = $this->post('/api/swift_plus',[
                                 "subject" => "test subject",
