@@ -213,7 +213,6 @@ pipeline{
             steps{ 
                 echo 'build for branch ' + env.BRANCH_NAME
                 sh "sudo docker compose  -f ${MASTER_COMPOSE} up -d  --build"
-                sh "sudo chmod -R 777 ${SERVICE_VOLUME_LOCATION}"
                 sh "sudo cp ${SUPERVISOR_INI} /etc/supervisord.d/"
                 sh "sudo systemctl restart supervisord.service"
                 sh "crontab ${CRONJOBS}"
