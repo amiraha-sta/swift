@@ -114,6 +114,7 @@ class routeTest extends TestCase
         session(['PASSWORD' => $password]);
         $response = $this->post('/home',["appName" => "testing"]);
 
+        Verified::truncate();
         $response->assertStatus(200);
     }
 

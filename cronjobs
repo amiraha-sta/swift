@@ -1,3 +1,3 @@
-* * * * * docker exec swift_backend_api php artisan schedule:run >> /dev/null 2>&1
+0 0 * * * docker exec swift_backend_api php artisan schedule:run >> /dev/null 2>&1
 
 
