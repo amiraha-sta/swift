@@ -262,7 +262,7 @@ pipeline{
                 }
 
                 if (env.BRANCH_NAME != 'master'){
-                    sh "sudo docker compose down --rmi 'all'"  
+                    //sh "sudo docker compose down --rmi 'all'"  
                     echo 'unmounted'          
                 }
                 
