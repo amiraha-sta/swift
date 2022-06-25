@@ -114,7 +114,7 @@ class routeTest extends TestCase
         session(['PASSWORD' => $password]);
         $response = $this->post('/home',["appName" => "testing"]);
 
-        Verified::where('id','!=','0')->delete();
+        $delete = Verified::where('app_name','=','testing')->delete();
         $response->assertStatus(200);
     }
 
