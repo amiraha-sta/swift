@@ -66,7 +66,7 @@ pipeline{
             steps{   
                 
                 echo 'test for branch ' + env.BRANCH_NAME
-                sh "sudo docker compose exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
+                sh "sudo docker exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
                 
             }
         }
@@ -111,7 +111,7 @@ pipeline{
             steps{   
                 
                 echo 'test for branch ' + env.BRANCH_NAME
-                sh "sudo docker compose exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
+                sh "sudo docker exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
                 emailext body: '${DEFAULT_CONTENT}\n Development Branch has passed tests and is now ready to be merged with master, please go to jenkins job and select proceed to merge or abort to not', to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
 
                 
@@ -262,7 +262,7 @@ pipeline{
                 }
 
                 if (env.BRANCH_NAME != 'master'){
-                    //sh "sudo docker compose down --rmi 'all'"  
+                    sh "sudo docker compose down --rmi 'all'"  
                     echo 'unmounted'          
                 }
                 
