@@ -141,11 +141,32 @@ class indexController extends Controller
         }else{
             $email = $data['email'];
         }
+
+        if(!isset($data['title'])){
+            return response()->json(['message' => 'Error: No title given.'], 400);
+        }else{
+            $title = $data['title'];
+        }
+
+        if(!isset($data['subject'])){
+            return response()->json(['message' => 'Error: No subject given.'], 400);
+        }else{
+            $subject = $data['subject'];
+        }
         
         if(!isset($data['name'])){
            $name = "Applicant"; 
         }else{
             $name = $data['name'];
+        }
+
+        if(!isset($data['body'])){
+            $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
+ 
+            \n\nThank you for your interest.
+                   ";
+        }else{
+            $body = $data['body'];
         }
 
         if(!isset($data['logo'])){
@@ -156,16 +177,9 @@ class indexController extends Controller
 
          $app = $data["app"];
 
-        
-
-        $title = "The Youth Agricultural Homestead Programme (YAHP)";
-        $subject = 'Your YAHP registration is confirmed';
         $header = "Dear ".$name.",";
-        $body = "Thank you! We have received your submission to participate in our programme. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
- 
-        \n\nThank you for your interest in the Friendly Society Advisory Council's Logo/Slogan Competition.
-               ";
-        $contact = "xxx-xxxx";
+        
+        $contact = "(868) 628-6792";
 
         try{
             emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay(10);
@@ -194,6 +208,18 @@ class indexController extends Controller
         }else{
             $emailList = $data['emailList'];
         }
+
+        if(!isset($data['title'])){
+            return response()->json(['message' => 'Error: No title given.'], 400);
+        }else{
+            $title = $data['title'];
+        }
+
+        if(!isset($data['subject'])){
+            return response()->json(['message' => 'Error: No subject given.'], 400);
+        }else{
+            $subject = $data['subject'];
+        }
         
 
         if(!isset($data['name'])){
@@ -208,16 +234,21 @@ class indexController extends Controller
              $logo = $data['logo'];
          }
 
+         if(!isset($data['body'])){
+            $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
+ 
+            \n\nThank you for your interest.
+                   ";
+        }else{
+            $body = $data['body'];
+        }
+
         
 
-        $title = "The Youth Agricultural Homestead Programme (YAHP)";
-        $subject = 'Your YAHP registration is confirmed';
+        
         $header = "Dear ".$name.",";
-        $body = "Thank you! We have received your submission to participate in our programme. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
- 
-        \n\nThank you for your interest in the Friendly Society Advisory Council's Logo/Slogan Competition.
-               ";
-        $contact = "xxx-xxxx";
+        
+        $contact = "(868) 628-6792";
 
         $count = 10;
         $app = $data['app'];

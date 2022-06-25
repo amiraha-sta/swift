@@ -41,7 +41,9 @@ class routeTest extends TestCase
                             ->withHeader('appID', $appID)
                             ->post('/api/general',[
                                 "email" => "testing@email.com",
-                                "app" => "testing"
+                                "app" => "testing",
+                                "subject" => "test subject",
+                                "title" => "test title"
                             ]);
 
         $response->assertStatus(200);
@@ -60,7 +62,9 @@ class routeTest extends TestCase
                                     "test2@email.com",
                                     "test3@email.com"
                                 ],
-                                "app" => "testing"
+                                "app" => "testing",
+                                "subject" => "test subject",
+                                "title" => "test title"
                             ]);
 
         $response->assertStatus(200);
