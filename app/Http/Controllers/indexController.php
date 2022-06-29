@@ -175,9 +175,15 @@ class indexController extends Controller
              $logo = $data['logo'];
          }
 
+         if(!isset($data['header'])){
+            $header = "Dear ".$name.",";
+         }else{
+            $header = $data['header'];
+         }
+
          $app = $data["app"];
 
-        $header = "Dear ".$name.",";
+        
         
         $contact = "(868) 628-6792";
 
@@ -246,8 +252,13 @@ class indexController extends Controller
         
 
         
-        $header = "Dear ".$name.",";
-        
+        if(!isset($data['header'])){
+            $header = "Dear ".$name.",";
+         }else{
+            $header = $data['header'];
+         }
+
+         
         $contact = "(868) 628-6792";
 
         $count = 10;
