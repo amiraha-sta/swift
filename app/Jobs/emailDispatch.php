@@ -32,7 +32,7 @@ class emailDispatch implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($Email,$title,$header,$subject,$body,$contact,$logo)
+    public function __construct($Email,$title,$subject,$header,$body,$contact,$logo)
     {
         $this->Email = $Email;
         $this->Emailtitle = $title;

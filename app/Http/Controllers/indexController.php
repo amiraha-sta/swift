@@ -258,7 +258,7 @@ class indexController extends Controller
             $header = $data['header'];
          }
 
-         
+
         $contact = "(868) 628-6792";
 
         $count = 10;
