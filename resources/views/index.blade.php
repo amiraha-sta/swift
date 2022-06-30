@@ -75,7 +75,7 @@
                     $('#submitLoading').addClass("displayOn");
                     let _token = $('meta[name="csrf-token"]').attr('content');
                     $.ajax({
-                            url:"{{url('swift')}}",
+                            url:"{{route('index')}}",
                             type:"POST",
                             data:{
                                 username: username,
@@ -86,7 +86,7 @@
                                 if(response){
                                     if(response.success == 'Success'){
                                         //console.log(response);
-                                        window.location.href = "{{url('swift')}}/home";
+                                        window.location.href = "{{route('register')}}";
                                     }else{
                                         $("#loginError").append(response.success);
 

@@ -152,11 +152,11 @@
         $(document).ready(function() {
 
             $('#logout').on('click', function(event) {
-                window.location.href = "{{url('swift')}}";
+                window.location.href = "{{route('index')}}";
             });
 
             $('#dashboard').on('click', function(event) {
-                window.location.href = "{{url('swift')}}/horizon";
+                window.location.href = "/horizon";
             });
 
             $('#submit').on('click', function(event) {
@@ -179,7 +179,7 @@
                         let _token = $('meta[name="csrf-token"]').attr('content');
                         $.ajax({
 
-                                url:"{{url('swift')}}/home",
+                                url:"{{route('registerStore')}}",
                                 type:"POST",
                                 data:{
                                     _token: _token,
@@ -238,7 +238,7 @@
                     let _token = $('meta[name="csrf-token"]').attr('content');
                     $.ajax({
 
-                            url:"{{url('swift')}}/remove",
+                            url:"{{route('remove')}}",
                             type:"POST",
                             data:{
                                 _token: _token,
