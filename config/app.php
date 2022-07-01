@@ -231,8 +231,14 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
 
     ],
+
+
     'govUsername' => 'dillon.raymond',
     'govPassword' => '13WishesWork7!',
+
+    /* This variable is used to set the asset locations when using laravel as a sub path */
+
+    'assets_location' => env('ASSETS_LOCATION', ''),
 
 
 ];

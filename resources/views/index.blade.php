@@ -75,7 +75,7 @@
                     $('#submitLoading').addClass("displayOn");
                     let _token = $('meta[name="csrf-token"]').attr('content');
                     $.ajax({
-                            url:"{{route('index')}}",
+                            url:"{{route('indexStore')}}",
                             type:"POST",
                             data:{
                                 username: username,
