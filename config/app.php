@@ -240,5 +240,9 @@ return [
 
     'assets_location' => env('ASSETS_LOCATION', ''),
 
+    /* Variable used for the subpath names */
+
+    'sub_path' => env('SUB_PATH', ''),
+
 
 ];

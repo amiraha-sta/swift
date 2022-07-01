@@ -72,13 +72,13 @@ class routeTest extends TestCase
     }
 
     public function testGetHomeRoute(){
-        $response = $this->get('/');
+        $response = $this->get('{{env("SUB_PATH")}}');
 
         $response->assertStatus(200);
     }
 
     public function testFailLogin(){
-        $response = $this->post('/',[
+        $response = $this->post('{{env("SUB_PATH")}}',[
             "username" => "this",
             "password" => "is"
         ]);
@@ -88,7 +88,7 @@ class routeTest extends TestCase
 
 
     public function testPassLogin(){
-        $response = $this->post('/',[
+        $response = $this->post('{{env("SUB_PATH")}}',[
             "username" => config('app.govUsername'),
             "password" => config('app.govPassword')
         ]);
@@ -116,7 +116,7 @@ class routeTest extends TestCase
 
         session(['NAME' => $username]);
         session(['PASSWORD' => $password]);
-        $response = $this->post('/home',["appName" => "testing"]);
+        $response = $this->post('{{env("SUB_PATH")}}/home',["appName" => "testing"]);
 
         $delete = Verified::where('app_name','=','testing')->delete();
         $response->assertStatus(200);
