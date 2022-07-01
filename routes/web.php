@@ -25,7 +25,7 @@ use App\Http\Middleware\authUser;
 
 
 Route::prefix('swift')->group(function () {
-    
+
     Route::get('/','App\Http\Controllers\indexController@index')->name('index');
     Route::post('/','App\Http\Controllers\indexController@login')->name('indexStore');
     
@@ -34,7 +34,7 @@ Route::prefix('swift')->group(function () {
         Route::post('/home','App\Http\Controllers\indexController@store')->name('registerStore');
         Route::post('/remove','App\Http\Controllers\indexController@remove')->name('remove');
     });
-})
+});
 
 
 
