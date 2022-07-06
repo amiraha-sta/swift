@@ -156,7 +156,7 @@
             });
 
             $('#dashboard').on('click', function(event) {
-                window.location.href = "swift/horizon";
+                window.location.href = "/horizon";
             });
 
             $('#submit').on('click', function(event) {
