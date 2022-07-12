@@ -13,7 +13,8 @@ pipeline{
         DOCKER_COMPOSE_SERVICE = 'swift_backend_api'
         SERVICE_VOLUME_LOCATION = "/var/lib/swift_logs"
 
-        MASTER_COMPOSE = "/var/www/docker/${SERVICE}/docker-compose-master.yml"
+        MASTER_COMPOSE = "docker-compose-master.yml"
+        //MASTER_COMPOSE = "/var/www/docker/${SERVICE}/docker-compose-master.yml"
         MASTER_LOCATION = "/var/www/docker/${SERVICE}/"
         MASTER_LOCATION_PLUS = "/var/www/docker/${SERVICE_PLUS}/"
 
