@@ -156,7 +156,7 @@
             });
 
             $('#dashboard').on('click', function(event) {
-                window.location.href = "/horizon";
+                window.location.href = "{{config('horizon.path')}}";
             });
 
             $('#submit').on('click', function(event) {
