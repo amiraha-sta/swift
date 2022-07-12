@@ -145,24 +145,6 @@ pipeline{
         }
 
 
-        stage('merge with master'){
-            when {
-                expression {
-                    env.BRANCH_NAME == 'development'
-                }
-            }
-            steps{
-                sh "sudo git pull ${GIT_REPO} master"
-                sh 'sudo git checkout master'
-                sh "sudo git pull ${GIT_REPO} " + env.BRANCH_NAME
-                sh "sudo git push ${GIT_REPO} master"
-                emailext body: '${DEFAULT_CONTENT}\n Master branch has been merged with development branch\n Approved by ' + USER, to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
-
-                echo 'merged master branch pushed'
-            }
-        }
-
-
         stage('Build Docker Image'){
             when {
                 expression {
@@ -183,6 +165,24 @@ pipeline{
             }
             steps{
                 sh "sudo docker push ${IMAGE_NAME}"
+            }
+        }
+
+
+        stage('merge with master'){
+            when {
+                expression {
+                    env.BRANCH_NAME == 'development'
+                }
+            }
+            steps{
+                sh "sudo git pull ${GIT_REPO} master"
+                sh 'sudo git checkout master'
+                sh "sudo git pull ${GIT_REPO} " + env.BRANCH_NAME
+                sh "sudo git push ${GIT_REPO} master"
+                emailext body: '${DEFAULT_CONTENT}\n Master branch has been merged with development branch\n Approved by ' + USER, to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
+
+                echo 'merged master branch pushed'
             }
         }
 
