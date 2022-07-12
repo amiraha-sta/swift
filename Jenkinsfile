@@ -6,6 +6,8 @@ pipeline{
     }
     environment {
         
+        IMAGE_NAME = "repo.sport.gov.local:5000/swift_api_backend:v1.0"
+
         SERVICE = "swift"
         SERVICE_PLUS = "swift_plus"
         DOCKER_COMPOSE_SERVICE = 'swift_backend_api'
@@ -159,7 +161,74 @@ pipeline{
             }
         }
 
-        //Master branch
+
+        stage('Build Docker Image'){
+            when {
+                expression {
+                    env.BRANCH_NAME == 'development'
+                }
+            }
+            steps{
+                sh "sudo docker build -t ${IMAGE_NAME} ."
+            }
+        }
+
+
+        stage('Push Docker Image'){
+            when {
+                expression {
+                    env.BRANCH_NAME == 'development'
+                }
+            }
+            steps{
+                sh "sudo docker push ${IMAGE_NAME}"
+            }
+        }
+
+
+
+        //Master Stage
+        stage('Init Master'){
+            agent {
+                label 'linux-deploy-servicedesk'
+            }
+            when {
+                expression {
+                    env.BRANCH_NAME == 'master'
+                }
+            }
+            steps{
+
+                sh "sudo docker compose -f ${MASTER_COMPOSE} down --rmi 'all'"
+
+            }
+        }
+
+
+        stage('Deploy Master'){
+            agent {
+                label 'linux-deploy-servicedesk'
+            }
+            when {
+                expression {
+                    env.BRANCH_NAME == 'master'
+                }
+            }
+            steps{
+
+                sh "docker pull ${IMAGE_NAME}"
+                sh "sudo docker compose  -f ${MASTER_COMPOSE} up -d  --build"
+                sh "sudo cp ${SUPERVISOR_INI} /etc/supervisord.d/"
+                sh "sudo systemctl restart supervisord.service"
+                sh "crontab ${CRONJOBS}"
+                echo 'master branch has been successfully deployed'
+
+            }
+        }
+
+
+
+        /* //Master branch
         stage('init master'){
             agent { 
                 label 'linux-deploy-servicedesk'
@@ -218,7 +287,7 @@ pipeline{
                 sh "crontab ${CRONJOBS}"
                 echo 'master branch has been successfully deployed'
             }
-        }
+        } */
     } 
 
     post {

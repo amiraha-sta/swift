@@ -24,7 +24,7 @@ use App\Http\Middleware\authUser;
 
 
 
-Route::prefix('')->group(function () {
+Route::prefix('swift')->group(function () {
 
     Route::get('/','App\Http\Controllers\indexController@index')->name('index');
     Route::post('/','App\Http\Controllers\indexController@login')->name('indexStore');
