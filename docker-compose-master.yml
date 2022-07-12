@@ -26,12 +26,12 @@ services:
     #volumes:
     # - "/var/lib/swift_logs:/var/www/html/storage/logs"
 
-  frontend:
-    container_name: swift_frontend
-    build:
-      context: ../swift_plus
-    ports:
-      - '26002:3000'
+  #frontend:
+  #  container_name: swift_frontend
+  #  build:
+  #    context: ../swift_plus
+  #  ports:
+  #    - '26002:3000'
 volumes:
   cache:
     driver: local
