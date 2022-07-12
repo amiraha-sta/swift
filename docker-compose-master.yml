@@ -14,9 +14,7 @@ services:
 
   backend_api:
     container_name: swift_backend_api
-    build: 
-      context: .
-      dockerfile: Master-Dockerfile
+    image: '172.30.0.150:5000/swift_api_backend:v1.0'
     ports:
       - '26001:80'
     networks:

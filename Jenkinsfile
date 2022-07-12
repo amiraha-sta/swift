@@ -6,7 +6,7 @@ pipeline{
     }
     environment {
         
-        IMAGE_NAME = "repo.sport.gov.local:5000/swift_api_backend:v1.0"
+        IMAGE_NAME = "172.30.0.150:5000/swift_api_backend:v1.0"
 
         SERVICE = "swift"
         SERVICE_PLUS = "swift_plus"
@@ -170,7 +170,7 @@ pipeline{
                 }
             }
             steps{
-                sh "sudo docker build -t ${IMAGE_NAME} ."
+                sh "sudo docker build -t ${IMAGE_NAME} -f Master-Dockerfile"
             }
         }
 
@@ -217,7 +217,6 @@ pipeline{
             }
             steps{
 
-                sh "docker pull ${IMAGE_NAME}"
                 sh "sudo docker compose  -f ${MASTER_COMPOSE} up -d  --build"
                 sh "sudo cp ${SUPERVISOR_INI} /etc/supervisord.d/"
                 sh "sudo systemctl restart supervisord.service"
