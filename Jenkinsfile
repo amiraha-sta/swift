@@ -152,7 +152,7 @@ pipeline{
                 }
             }
             steps{
-                sh "sudo docker build -t ${IMAGE_NAME} -f Master-Dockerfile"
+                sh "sudo docker build -t ${IMAGE_NAME} -f Master-Dockerfile ."
             }
         }
 
