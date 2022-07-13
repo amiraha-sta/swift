@@ -190,6 +190,7 @@ pipeline{
 
         //Master Stage
         stage('Init Master'){
+            
             agent {
                 label 'linux-deploy-servicedesk'
             }
