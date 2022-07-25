@@ -192,7 +192,7 @@ pipeline{
         stage('Init Master'){
             
             agent {
-                label 'linux-deploy-servicedesk'
+                label 'linux-deploy-services'
             }
             when {
                 expression {
@@ -209,7 +209,7 @@ pipeline{
 
         stage('Deploy Master'){
             agent {
-                label 'linux-deploy-servicedesk'
+                label 'linux-deploy-services'
             }
             when {
                 expression {
@@ -232,7 +232,7 @@ pipeline{
         /* //Master branch
         stage('init master'){
             agent { 
-                label 'linux-deploy-servicedesk'
+                label 'linux-deploy-services'
             }
             when {
                 expression {
@@ -273,7 +273,7 @@ pipeline{
 
         stage('deploy master'){
             agent { 
-                label 'linux-deploy-servicedesk'
+                label 'linux-deploy-services'
             }
             when {
                 expression {
