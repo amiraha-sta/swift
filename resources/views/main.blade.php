@@ -156,7 +156,7 @@
             });
 
             /* $('#dashboard').on('click', function(event) {
-                window.location.href = "{{route('horizon_dash')}}";
+                window.location.href = "/";
             }); */
 
             $('#submit').on('click', function(event) {
