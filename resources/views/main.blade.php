@@ -155,9 +155,9 @@
                 window.location.href = "{{route('index')}}";
             });
 
-            $('#dashboard').on('click', function(event) {
+            /* $('#dashboard').on('click', function(event) {
                 window.location.href = "{{route('horizon_dash')}}";
-            });
+            }); */
 
             $('#submit').on('click', function(event) {
                 event.preventDefault();
