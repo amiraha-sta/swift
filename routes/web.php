@@ -26,9 +26,9 @@ use App\Http\Middleware\authUser;
 
 Route::prefix('swift')->group(function () {
 
-    Route::get("/horizon", function() {
+    /* Route::get("/horizon", function() {
         return redirect("{{config('horizon.path')}}");
-    })->name('horizon_dash');
+    })->name('horizon_dash'); */
 
     Route::get('/','App\Http\Controllers\indexController@index')->name('index');
     Route::post('/','App\Http\Controllers\indexController@login')->name('indexStore');
