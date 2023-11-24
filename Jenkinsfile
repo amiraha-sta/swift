@@ -331,10 +331,10 @@ pipeline{
                     sh 'sudo git checkout ' + env.BRANCH_NAME
                 }
 
-                // if (env.BRANCH_NAME != 'master'){
-                //     sh "sudo docker compose down --rmi 'all'"
-                //     echo 'unmounted'
-                // }
+                if (env.BRANCH_NAME != 'master'){
+                    sh "sudo docker compose down --rmi 'all'"
+                    echo 'unmounted'
+                }
 
                 if (env.BRANCH_NAME == 'master'){
                     if(currentBuild.currentResult == "FAILURE"){
