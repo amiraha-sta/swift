@@ -1,12 +1,12 @@
 pipeline{
 
-    agent { 
+    agent {
         label 'linux-build'
 
     }
     environment {
-        
-        IMAGE_NAME = "172.30.0.150:5000/swift_api_backend:v1.0"
+
+        IMAGE_NAME = "172.30.0.74:5000/swift_api_backend:v1.0"
 
         SERVICE = "swift"
         SERVICE_PLUS = "swift_plus"
@@ -18,12 +18,12 @@ pipeline{
         MASTER_LOCATION = "/var/www/docker/${SERVICE}/"
         MASTER_LOCATION_PLUS = "/var/www/docker/${SERVICE_PLUS}/"
 
-        GIT_REPO = 'git@172.30.0.150:/opt/git/swift.git'
-        GIT_REPO_PLUS = 'git@172.30.0.150:/opt/git/swift_plus.git'
+        GIT_REPO = 'git@172.30.0.74:/opt/git/swift_api.git'
+        GIT_REPO_PLUS = 'git@172.30.0.74:/opt/git/swift_plus.git'
 
         SUPERVISOR_INI = "swift_horizon.ini"
         CRONJOBS = "cronjobs"
-        
+
     }
 
     stages{
@@ -37,7 +37,7 @@ pipeline{
                     env.BRANCH_NAME != 'development' && env.BRANCH_NAME != 'master'
                 }
             }
-            steps{ 
+            steps{
                 echo 'init for branch ' + env.BRANCH_NAME
                 sh "sudo git pull ${GIT_REPO} development"
                 sh 'sudo git checkout development'
@@ -52,7 +52,7 @@ pipeline{
                     env.BRANCH_NAME != 'development' && env.BRANCH_NAME != 'master'
                 }
             }
-            steps{ 
+            steps{
                 echo 'build for branch ' + env.BRANCH_NAME
                 sh 'sudo docker compose up -d'
             }
@@ -66,11 +66,11 @@ pipeline{
                 }
             }
 
-            steps{   
-                
+            steps{
+
                 echo 'test for branch ' + env.BRANCH_NAME
                 sh "sudo docker exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
-                
+
             }
         }
 
@@ -83,7 +83,7 @@ pipeline{
                     env.BRANCH_NAME == 'development'
                 }
             }
-            steps{ 
+            steps{
                 echo 'init for branch ' + env.BRANCH_NAME
                 sh "sudo git pull ${GIT_REPO} master"
                 sh 'sudo git checkout master'
@@ -98,12 +98,12 @@ pipeline{
                     env.BRANCH_NAME == 'development'
                 }
             }
-            steps{ 
+            steps{
                 echo 'build for branch ' + env.BRANCH_NAME
                 sh 'sudo docker compose up -d'
             }
         }
-        
+
         stage('test development'){
             when {
                 expression {
@@ -111,13 +111,13 @@ pipeline{
                 }
             }
 
-            steps{   
-                
+            steps{
+
                 echo 'test for branch ' + env.BRANCH_NAME
                 sh "sudo docker exec ${DOCKER_COMPOSE_SERVICE} vendor/bin/phpunit tests/Feature"
                 emailext body: '${DEFAULT_CONTENT}\n Development Branch has passed tests and is now ready to be merged with master, please go to jenkins job and select proceed to merge or abort to not', to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
 
-                
+
             }
         }
 
@@ -128,11 +128,11 @@ pipeline{
                     env.BRANCH_NAME == 'development'
                 }
             }
-            
+
 
             steps{
                 script{
-                    def userInput = input ( 
+                    def userInput = input (
                         message: "Merge Master branch with Development?" ,
                         submitter: "admin,devops" ,
                         submitterParameter: 'submitter',
@@ -190,7 +190,7 @@ pipeline{
 
         //Master Stage
         stage('Init Master'){
-            
+
             agent {
                 label 'linux-deploy-services'
             }
@@ -231,7 +231,7 @@ pipeline{
 
         /* //Master branch
         stage('init master'){
-            agent { 
+            agent {
                 label 'linux-deploy-services'
             }
             when {
@@ -239,7 +239,7 @@ pipeline{
                     env.BRANCH_NAME == 'master'
                 }
             }
-            steps{ 
+            steps{
                 script{
                     echo 'init for branch ' + env.BRANCH_NAME
 
@@ -265,14 +265,14 @@ pipeline{
                             sh "sudo git -C ${MASTER_LOCATION_PLUS} pull ${GIT_REPO_PLUS} master"
                         }
                     }
-                    
+
                     echo 'master branch init completed'
                 }
             }
         }
 
         stage('deploy master'){
-            agent { 
+            agent {
                 label 'linux-deploy-services'
             }
             when {
@@ -280,7 +280,7 @@ pipeline{
                     env.BRANCH_NAME == 'master'
                 }
             }
-            steps{ 
+            steps{
                 echo 'build for branch ' + env.BRANCH_NAME
                 sh "sudo docker compose  -f ${MASTER_COMPOSE} up -d  --build"
                 sh "sudo cp ${SUPERVISOR_INI} /etc/supervisord.d/"
@@ -289,17 +289,17 @@ pipeline{
                 echo 'master branch has been successfully deployed'
             }
         } */
-    } 
+    }
 
     post {
-        
+
         success {
 
             script {
                 if (env.BRANCH_NAME != 'master' && env.BRANCH_NAME != 'development'){
                     sh "sudo git push ${GIT_REPO} development"
                     echo 'merged development branch pushed'
-                   
+
                     emailext body: '${DEFAULT_CONTENT}\n Development branch has been merged with ' + env.BRANCH_NAME,to: '${DEFAULT_RECIPIENTS}',subject: '${DEFAULT_SUBJECT}', recipientProviders: [developers()]
                 }
 
@@ -308,7 +308,7 @@ pipeline{
                 }
             }
 
-            
+
             echo 'successful build'
         }
 
@@ -324,27 +324,27 @@ pipeline{
         }
 
         cleanup {
-            
+
             script{
-                 
+
                 if (env.BRANCH_NAME != 'master' && env.BRANCH_NAME != 'development'){
                     sh 'sudo git checkout ' + env.BRANCH_NAME
                 }
 
                 if (env.BRANCH_NAME != 'master'){
-                    sh "sudo docker compose down --rmi 'all'"  
-                    echo 'unmounted'          
+                    sh "sudo docker compose down --rmi 'all'"
+                    echo 'unmounted'
                 }
-                
+
                 if (env.BRANCH_NAME == 'master'){
                     if(currentBuild.currentResult == "FAILURE"){
-                        sh "sudo docker compose  -f ${MASTER_COMPOSE} down"  
-                        echo 'master cleanup'        
-                    }  
+                        sh "sudo docker compose  -f ${MASTER_COMPOSE} down"
+                        echo 'master cleanup'
+                    }
                 }
             }
-            
-            
+
+
         }
     }
 }
