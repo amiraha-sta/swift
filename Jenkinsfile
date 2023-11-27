@@ -1,8 +1,8 @@
 pipeline{
 
     agent {
-        label 'linux-build'
-
+        // label 'linux-build'
+        label 'linux-deploy-services'
     }
     environment {
 
