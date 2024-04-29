@@ -26,6 +26,8 @@ class emailDispatchURL implements ShouldQueue
     public $contact;
     public $logo;
     public $link;
+    public $fromAddress;
+    public $fromName;
     
 
     /**
@@ -33,7 +35,7 @@ class emailDispatchURL implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($Email,$title,$subject,$header,$body,$contact,$logo, $link)
+    public function __construct($Email,$title,$subject,$header,$body,$contact,$logo, $link, $fromAddress, $fromName)
     {
         $this->Email = $Email;
         $this->Emailtitle = $title;
@@ -43,6 +45,8 @@ class emailDispatchURL implements ShouldQueue
         $this->contact = $contact;
         $this->logo = $logo;
         $this->link = $link;
+        $this->fromAddress  = $fromAddress;
+        $this->fromName = $fromName;
 
     }
 
@@ -60,6 +64,8 @@ class emailDispatchURL implements ShouldQueue
             'contact' => $this->contact,
             'logo' => $this->logo,
             'link' => $this->link,
+            'fromAddress' => $this->fromAddress,
+            'fromName' => $this->fromName,
 
        ];
         $email = trim($this->Email);
