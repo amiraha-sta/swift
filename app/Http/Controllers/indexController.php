@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 
 use Illuminate\Http\Request;
 use App\Jobs\emailDispatch;
+use App\Jobs\emailDispatchURL;
 use App\Jobs\emailDispatchError;
 use App\Jobs\emailDispatchSwift;
 use Illuminate\Support\Facades\Storage;
@@ -204,6 +205,86 @@ class indexController extends Controller
         return response()->json(['message' => 'success'],200);
     }
 
+    public function generalURL(Request $request){
+        $data = $request->all();
+
+
+        if(!isset($data['email'])){
+            return response()->json(['message' => 'Error: No email given.'], 400);
+        }else{
+            $email = $data['email'];
+        }
+
+        if(!isset($data['title'])){
+            return response()->json(['message' => 'Error: No title given.'], 400);
+        }else{
+            $title = $data['title'];
+        }
+
+        if(!isset($data['subject'])){
+            return response()->json(['message' => 'Error: No subject given.'], 400);
+        }else{
+            $subject = $data['subject'];
+        }
+        
+        if(!isset($data['name'])){
+           $name = "Applicant"; 
+        }else{
+            $name = $data['name'];
+        }
+
+        if(!isset($data['body'])){
+            $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
+ 
+            \n\nThank you for your interest.
+                   ";
+        }else{
+            $body = $data['body'];
+        }
+
+        if(!isset($data['logo'])){
+            $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
+        }else{
+            $logo = $data['logo'];
+        }
+
+        if(!isset($data['header'])){
+           $header = "Dear ".$name.",";
+        }else{
+           $header = $data['header'];
+        }
+
+
+        if(!isset($data['link'])){
+            return response()->json(['message' => 'Error: No link given.'], 400);
+        }else{
+            $link = $data['link'];
+        }
+        
+
+        $app = $data["app"];
+
+        
+        
+        $contact = "(868) 628-6792";
+
+        try{
+            emailDispatchURL::dispatch($email,$title,$subject,$header,$body,$contact,$logo, $link)->delay(10);
+        }catch(\Exception $e){
+            Log::channel('action_request')->info('Error: '.$e); 
+            $subject = $app.' Email Error';
+            $title = 'There has been a '.$app.' error';
+            $body = "Error: ". $e;
+            $email = "dillon.raymond@gov.tt";
+
+            emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay(10);
+            
+            return response()->json(['message' => 'There has been an error in your request. Please contact the IT Unit for further assistance.'], 400);
+        }
+
+        return response()->json(['message' => 'success'],200);
+    }
+
 
 
     public function generalMass(Request $request){
@@ -250,7 +331,6 @@ class indexController extends Controller
         }
 
         
-
         
         if(!isset($data['header'])){
             $header = "Dear ".$name.",";

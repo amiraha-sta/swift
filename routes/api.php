@@ -29,5 +29,6 @@ Route::middleware([AuthenticateSwift::class])->group(function () {
 
 Route::middleware([AuthenticateToken::class])->group(function () {
     Route::post('/general', 'App\Http\Controllers\indexController@general');
+    Route::post('/generalURL', 'App\Http\Controllers\indexController@generalURL');
     Route::post('/generalMass', 'App\Http\Controllers\indexController@generalMass');
 });
