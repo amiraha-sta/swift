@@ -136,6 +136,17 @@ class indexController extends Controller
     public function general(Request $request){
         $data = $request->all();
 
+        if(!isset($data['fromAddress'])){
+            $fromAddress = 'noreply.mydns@gov.tt';
+        }else{
+            $fromAddress = $data['fromAddress'];
+        }
+
+        if(!isset($data['fromName'])){
+            $fromName = 'Ministry of Youth Development And National Service';
+        }else{
+            $fromName = $data['fromName'];
+        }
 
         if(!isset($data['email'])){
             return response()->json(['message' => 'Error: No email given.'], 400);
@@ -189,7 +200,7 @@ class indexController extends Controller
         $contact = "(868) 628-6792";
 
         try{
-            emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay(10);
+            emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo, $fromAddress, $fromName)->delay(10);
         }catch(\Exception $e){
             Log::channel('action_request')->info('Error: '.$e); 
             $subject = $app.' Email Error';

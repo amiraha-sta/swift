@@ -25,6 +25,8 @@ class emailDispatch implements ShouldQueue
     public $body;
     public $contact;
     public $logo;
+    public $fromAddress;
+    public $fromName;
     
 
     /**
@@ -32,7 +34,7 @@ class emailDispatch implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($Email,$title,$subject,$header,$body,$contact,$logo)
+    public function __construct($Email,$title,$subject,$header,$body,$contact,$logo, $fromAddress, $fromName)
     {
         $this->Email = $Email;
         $this->Emailtitle = $title;
@@ -41,6 +43,8 @@ class emailDispatch implements ShouldQueue
         $this->body = $body;
         $this->contact = $contact;
         $this->logo = $logo;
+        $this->fromAddress  = $fromAddress;
+        $this->fromName = $fromName;
     }
 
     /**
@@ -56,6 +60,8 @@ class emailDispatch implements ShouldQueue
             'body' => $this->body,
             'contact' => $this->contact,
             'logo' => $this->logo,
+            'fromAddress' => $this->fromAddress,
+            'fromName' => $this->fromName,
        ];
         $email = trim($this->Email);
         Mail::to($email)->send(new emailTemplate($details,$this->subject));
