@@ -32,7 +32,10 @@ class emailTemplateURL extends Mailable
      */
     public function build()
     {
-        $message = $this->subject($this->subject)->view('email.emailTemplateURL',["details" => $this->details, "message" => $this]);
+        $message = $this->from($this->details['fromAddress'], $this->details['fromName'])
+                        ->subject($this->subject)
+                        ->view('email.emailTemplateURL',["details" => $this->details, "message" => $this]);
+
         $this->withSwiftMessage(function ($message) {
             $message->attachments = "empty"; 
         });
