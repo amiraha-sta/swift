@@ -103,9 +103,13 @@
             <p>{{$details['body']}}</p>
         </div>
 
-        <div class = "linkContainer">
-            <a href={{$details['link']}}>{{$details['link']}}</a>
-        </div>
+        @if ($details['link'] != '#')
+            <div class = "linkContainer">
+                <a href={{$details['link']}}>{{$details['link']}}</a>
+            </div>
+        @endif
+
+
 
 	<div class="bodyContainer">
 	  <p>Best Wishes,</p>
