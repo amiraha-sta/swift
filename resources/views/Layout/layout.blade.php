@@ -16,7 +16,6 @@
     <!-- Disable tap highlight on IE -->
     <meta name="msapplication-tap-highlight" content="no">
 
-//<base href="{{config('app.assets_location')}}">
 <base href="{{ URL::asset('/main.css') }}">
 <link href="css/main.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
