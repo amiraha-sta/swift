@@ -14,7 +14,7 @@ services:
 
   backend_api:
     container_name: swift_backend_api
-    image: '172.16.121.119:5000/swift_api_backend:v1.0'
+    image: '10.21.5.57:5000/swift_api_backend:v1.0'
     ports:
       - '26001:80'
     networks:
