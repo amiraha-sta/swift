@@ -5,7 +5,7 @@ pipeline{
     }
     environment {
 
-        IMAGE_NAME = "172.16.121.119:5000/swift_api_backend:v1.0"
+        IMAGE_NAME = "10.21.5.57:5000/swift_api_backend:v1.0"
 
         SERVICE = "swift"
         SERVICE_PLUS = "swift_plus"
@@ -17,8 +17,8 @@ pipeline{
         MASTER_LOCATION = "/var/www/docker/${SERVICE}/"
         MASTER_LOCATION_PLUS = "/var/www/docker/${SERVICE_PLUS}/"
 
-        GIT_REPO = 'git@172.16.121.119:/opt/git/swift_api.git'
-        GIT_REPO_PLUS = 'git@172.16.121.119:/opt/git/swift_plus.git'
+        GIT_REPO = 'git@10.21.5.57:/opt/git/swift_api.git'
+        GIT_REPO_PLUS = 'git@10.21.5.57:/opt/git/swift_plus.git'
 
         SUPERVISOR_INI = "swift_horizon.ini"
         CRONJOBS = "cronjobs"
