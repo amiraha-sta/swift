@@ -7,7 +7,7 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">MYDNS SWIFT</h5>
+        <h5 class="modal-title" id="exampleModalLabel">MSYA SWIFT</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -22,9 +22,9 @@
 
         <div class="container-fluid vh-100 vw-100 main">
             <div class = "row d-flex justify-content-center align-items-center h-100 w-100 m-0">
-    
-                
-                <div class = "col-xl-8 col-lg-8 col-md-10 col-12 p-2 formComponent"> 
+
+
+                <div class = "col-xl-8 col-lg-8 col-md-10 col-12 p-2 formComponent">
                     <div class = "row selection m-0 pt-2">
                         <div class = "col-4">
                             <label class = "typeSelection"><input type = "radio" name = "typeSelection" checked onclick = "showRegister();"/>     Register App</label></br>
@@ -46,7 +46,7 @@
                         <!-- <div class = "col-4 d-flex justify-content-end align-items-center">
                             <button class="btn btn-secondary logout text-center" id="logout">logout</button>
                         </div> -->
-                        
+
                     </div>
 <hr/>
                     <div class = "row m-0 p-0 displayOn" id = "register">
@@ -74,10 +74,10 @@
                             <div class = "col-7 displayOff" id="submitLoading">
                             <button class="btn btn-primary submit" type="button" disabled>
                                 <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                
+
                             </button>
                         </div>
-                            
+
                         </div>
                     </div>
 
@@ -118,12 +118,12 @@
                             <div class = "col-7 displayOff" id="removeLoading">
                             <button class="btn btn-danger submit" type="button" disabled>
                                 <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                
+
                             </button>
-                            
+
                         </div>
                     </div>
-                    
+
 
                 </div>
             </div>
@@ -188,8 +188,8 @@
                                 success:function(response){
                                     if(response){
                                         if(response.success){
-                                            
-                                            $('#modalInfo').append("The application '"+ response.appName + "' has been successfully registered.<br/> The Application ID and verified token should be saved securely in the service that uses the MYDNS SWIFT api and sent with each api request.<br/><br/><br/> <b>Application ID:<br/> "+response.appID+"<br/><br/> Token: "+response.token+"</b>")
+
+                                            $('#modalInfo').append("The application '"+ response.appName + "' has been successfully registered.<br/> The Application ID and verified token should be saved securely in the service that uses the MSYA SWIFT api and sent with each api request.<br/><br/><br/> <b>Application ID:<br/> "+response.appID+"<br/><br/> Token: "+response.token+"</b>")
                                             $("#myModal").modal("show");
                                             $('#submitContainer').addClass("displayOn");
                                             $('#submitContainer').removeClass("displayOff");
@@ -200,7 +200,7 @@
                                                 location.reload(true);
                                             })
                                         }else{
-                                            
+
                                             $('#modalInfo').append("There was an error in your request. code: "+response.message)
                                             $("#myModal").modal("show");
 
@@ -212,15 +212,15 @@
                                         }
 
                                     }
-                                    
+
                             }
                         });
                     }else{
                         $('#applicationError').append("application name is required");
                     }
-                
 
-                
+
+
             });
 
 
@@ -247,8 +247,8 @@
                             success:function(response){
                                 if(response){
                                     if(response.success){
-                                        
-                                        $('#modalInfo').append("The application has been removed. Please note that its respective Application ID and verified token will no longer be usable in the MYDNS SWIFT api authorization process.")
+
+                                        $('#modalInfo').append("The application has been removed. Please note that its respective Application ID and verified token will no longer be usable in the MSYA SWIFT api authorization process.")
                                         $("#myModal").modal("show");
                                         $('#removeContainer').addClass("displayOn");
                                         $('#removeContainer').removeClass("displayOff");
@@ -259,24 +259,24 @@
                                                 location.reload(true);
                                         })
                                     }else{
-                                        
+
                                         $('#modalInfo').append("There was an error in your request. code: "+response.message)
                                         $("#myModal").modal("show");
                                         $('#removeContainer').addClass("displayOn");
                                         $('#removeContainer').removeClass("displayOff");
 
                                         $('#removeLoading').removeClass("displayOn");
-                                        $('#removeLoading').addClass("displayOff"); 
+                                        $('#removeLoading').addClass("displayOff");
                                     }
 
                                 }
-                                
+
                         }
                     });
-                    
-                
 
-                
+
+
+
             });
         });
     </script>

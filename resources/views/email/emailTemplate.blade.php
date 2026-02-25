@@ -18,7 +18,7 @@
 
             .logoContainer {
                 /* border:none;
-		border-bottom: 1px solid #435031;*/ 
+		border-bottom: 1px solid #435031;*/
 		border-radius: 4px;
 		/*background-color: #C7C7C7;*/
 		padding-left: 16px;
@@ -84,7 +84,7 @@
         </style>
     </head>
     <body>
-	
+
         <div class = "logoContainer">
             <header>
                 <img src="{{$details['logo']}}" alt="" width="200" />
@@ -105,18 +105,18 @@
 
 	<div class="bodyContainer">
 	  <p>Best Wishes,</p>
- 	  <p>MYDNS Team</p>
+ 	  <p>MSYA Team</p>
 
 
-	</div> 
+	</div>
 
 
         <hr class="lineContainer">
 
         <div class = "endNoteContainer">
 	    <header class = "endNoteLogo">
-               <img src="https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png" alt="" width="100" />
-            </header> 
+               <img src="https://apps.msya.gov.tt/images/msya-logo.png" alt="" width="100" />
+            </header>
             <p class="endNote">
 	       For any further information please contact {{$details['contact']}}</p>
         </div>

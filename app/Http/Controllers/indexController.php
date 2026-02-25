@@ -34,17 +34,17 @@ class indexController extends Controller
         $data = $request->all();
 
         $appSelection = $data["appSelection"];
-        
+
         //ED1
         try{
             Verified::destroy($appSelection);
         }catch(\Exception $e){
-            Log::channel('action_request')->info('Error: '.$e); 
-            return response()->json(['success' => false, 'message' => "ED1"],400);  
-            
+            Log::channel('action_request')->info('Error: '.$e);
+            return response()->json(['success' => false, 'message' => "ED1"],400);
+
         }
 
-        return response()->json(['success' => true],200);    
+        return response()->json(['success' => true],200);
     }
 
 
@@ -75,8 +75,8 @@ class indexController extends Controller
         try{
             $newVerifiedApps->save();
         }catch(\Exception $e){
-            Log::channel('action_request')->info('Error: '.$e); 
-            return response()->json(['success' => false, 'message' => "ES1"],400);   
+            Log::channel('action_request')->info('Error: '.$e);
+            return response()->json(['success' => false, 'message' => "ES1"],400);
         }
 
 
@@ -85,11 +85,11 @@ class indexController extends Controller
     }
 
     public function login(Request $request){
-        
+
         $data = $request->all();
 
         $username = $data['username'];
-        
+
         $username = rtrim($username);
         $username = ltrim($username);
 
@@ -105,14 +105,14 @@ class indexController extends Controller
             'base_dn'          => $baseDN,
             'username'         => $ldapaprn,
             'password'         => $password,
-        
+
             // Optional Configuration Options
             'port'             => 389,
             'use_ssl'          => false,
             'use_tls'          => false,
-        
+
         ]);
-        
+
         try {
             $connection->connect();
             session(['NAME' => $username]);
@@ -120,7 +120,7 @@ class indexController extends Controller
             return response()->json(['success' => 'Success'],200);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
-            Log::channel('ldap')->info('Error: '.$e); 
+            Log::channel('ldap')->info('Error: '.$e);
             return response()->json(['success' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()],401);
         }
 
@@ -137,13 +137,13 @@ class indexController extends Controller
         $data = $request->all();
 
         if(!isset($data['fromAddress'])){
-            $fromAddress = 'noreply.mydns@gov.tt';
+            $fromAddress = 'noreply.msya@gov.tt';
         }else{
             $fromAddress = $data['fromAddress'];
         }
 
         if(!isset($data['fromName'])){
-            $fromName = 'Ministry of Youth Development And National Service';
+            $fromName = 'Ministry of Sport and Youth Affairs';
         }else{
             $fromName = $data['fromName'];
         }
@@ -165,16 +165,16 @@ class indexController extends Controller
         }else{
             $subject = $data['subject'];
         }
-        
+
         if(!isset($data['name'])){
-           $name = "Applicant"; 
+           $name = "Applicant";
         }else{
             $name = $data['name'];
         }
 
         if(!isset($data['body'])){
             $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
- 
+
             \n\nThank you for your interest.
                    ";
         }else{
@@ -182,7 +182,7 @@ class indexController extends Controller
         }
 
         if(!isset($data['logo'])){
-            $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
+            $logo = "https://apps.msya.gov.tt/images/msya-logo.png";
          }else{
              $logo = $data['logo'];
          }
@@ -195,21 +195,21 @@ class indexController extends Controller
 
          $app = $data["app"];
 
-        
-        
+
+
         $contact = "(868) 628-6792";
 
         try{
             emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo, $fromAddress, $fromName)->delay(10);
         }catch(\Exception $e){
-            Log::channel('action_request')->info('Error: '.$e); 
+            Log::channel('action_request')->info('Error: '.$e);
             $subject = $app.' Email Error';
             $title = 'There has been a '.$app.' error';
             $body = "Error: ". $e;
             $email = "dillon.raymond@gov.tt";
 
             emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay(10);
-            
+
             return response()->json(['message' => 'There has been an error in your request. Please contact the IT Unit for further assistance.'], 400);
         }
 
@@ -220,7 +220,7 @@ class indexController extends Controller
         $data = $request->all();
 
         if(!isset($data['fromAddress'])){
-            $fromAddress = 'noreply.mydns@gov.tt';
+            $fromAddress = 'noreply.msya@gov.tt';
         }else{
             $fromAddress = $data['fromAddress'];
         }
@@ -248,16 +248,16 @@ class indexController extends Controller
         }else{
             $subject = $data['subject'];
         }
-        
+
         if(!isset($data['name'])){
-           $name = "Applicant"; 
+           $name = "Applicant";
         }else{
             $name = $data['name'];
         }
 
         if(!isset($data['body'])){
             $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
- 
+
             \n\nThank you for your interest.
                    ";
         }else{
@@ -265,7 +265,7 @@ class indexController extends Controller
         }
 
         if(!isset($data['logo'])){
-            $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
+            $logo = "https://apps.msya.gov.tt/images/msya-logo.png";
         }else{
             $logo = $data['logo'];
         }
@@ -282,25 +282,25 @@ class indexController extends Controller
         }else{
             $link = $data['link'];
         }
-        
+
 
         $app = $data["app"];
 
-        
-        
+
+
         $contact = "(868) 628-6792";
 
         try{
             emailDispatchURL::dispatch($email,$title,$subject,$header,$body,$contact,$logo, $link, $fromAddress, $fromName)->delay(10);
         }catch(\Exception $e){
-            Log::channel('action_request')->info('Error: '.$e); 
+            Log::channel('action_request')->info('Error: '.$e);
             $subject = $app.' Email Error';
             $title = 'There has been a '.$app.' error';
             $body = "Error: ". $e;
             $email = "dillon.raymond@gov.tt";
 
             emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay(10);
-            
+
             return response()->json(['message' => 'There has been an error in your request. Please contact the IT Unit for further assistance.'], 400);
         }
 
@@ -329,31 +329,31 @@ class indexController extends Controller
         }else{
             $subject = $data['subject'];
         }
-        
+
 
         if(!isset($data['name'])){
-           $name = "Applicant"; 
+           $name = "Applicant";
         }else{
             $name = $data['name'];
         }
 
         if(!isset($data['logo'])){
-            $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
+            $logo = "https://apps.msya.gov.tt/images/msya-logo.png";
          }else{
              $logo = $data['logo'];
          }
 
          if(!isset($data['body'])){
             $body = "Thank you! We have received your submission. Kindly note that the Evaluation of Application Forms will be done.  On completion of this exercise, successful applicants will receive notification via email on the next steps.  Unsuccessful applicants will not be contacted.
- 
+
             \n\nThank you for your interest.
                    ";
         }else{
             $body = $data['body'];
         }
 
-        
-        
+
+
         if(!isset($data['header'])){
             $header = "Dear ".$name.",";
          }else{
@@ -369,17 +369,17 @@ class indexController extends Controller
             try{
                 emailDispatch::dispatch($email,$title,$subject,$header,$body,$contact,$logo)->delay($count);
             }catch(\Exception $e){
-                Log::channel('action_request')->info('Error: '.$e); 
+                Log::channel('action_request')->info('Error: '.$e);
                 $subject = $app.' Email Error';
                 $title = 'There has been a '.$app.' error';
                 $body = "Error: ". $e;
                 $email = "dillon.raymond@gov.tt";
-    
+
                 emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay($count);
             }
             $count += 8;
         }
-        
+
 
         return response()->json(['message' => 'success'],200);
     }
@@ -407,8 +407,8 @@ class indexController extends Controller
                     Storage::putFileAs('public', new File($path), $name);
                     $filePath = Storage::disk('public')->path($name);
                     array_push($attachmentList,$filePath);
-                }    
-                
+                }
+
             }
         }
 
@@ -419,37 +419,37 @@ class indexController extends Controller
 
        try{
             foreach($emailingList as $emails){
-                
+
                 emailDispatchSwift::dispatch(strval($emails),$title,$body,$subject,$attachmentList)->delay(10);
                 //Mail::to(strval($emails))->send(new emailTemplate_plus($details,$subject,$attachmentList));
             }
-            
+
             return response()->json(['success' => true,'message' => 'success'],200);
-        
-        
+
+
         }catch(\Exception $e){
-            Log::channel('action_request')->info('Error: '.$e); 
-            $logo = "https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png"; 
-            $subject = 'MYDNS SWIFT PLUS error';
+            Log::channel('action_request')->info('Error: '.$e);
+            $logo = "https://apps.msya.gov.tt/images/msya-logo.png";
+            $subject = 'MSYA SWIFT PLUS error';
             $title = 'There has been an error in the application';
             $body = "Error: ". $e;
-            $email = "dillon.raymond@gov.tt";
+            $email = "ictadmin.m21@gov.tt";
 
             emailDispatchError::dispatch($email,$title,$subject,$body,$logo)->delay(15);
-            
+
             return response()->json(['success' => false,'message' => 'There has been an error in your request, please see the dedicated email for more details.'],400);
         }
-        
+
     }
 
 
 
     public function swiftLogin(Request $request){
-        
+
         $data = $request->all();
 
         $username = $data['username'];
-        
+
         $username = rtrim($username);
         $username = ltrim($username);
 
@@ -466,14 +466,14 @@ class indexController extends Controller
             'base_dn'          => $baseDN,
             'username'         => $ldapaprn,
             'password'         => $password,
-        
+
             // Optional Configuration Options
             'port'             => 389,
             'use_ssl'          => false,
             'use_tls'          => false,
-        
+
         ]);
-        
+
         try {
 
             $connection->connect();
@@ -486,9 +486,9 @@ class indexController extends Controller
             return response()->json(['success' => true, 'token' => $random, 'username' => $username],200);
         } catch (\LdapRecord\Auth\BindException $e) {
             $error = $e->getDetailedError();
-            Log::channel('ldap')->info('Error: '.$e); 
+            Log::channel('ldap')->info('Error: '.$e);
             return response()->json(['success' => false, 'message' => 'Incorrect username or password', 'error' => $error->getErrorMessage(), 'nextError' => $error->getDiagnosticMessage()],401);
-            
+
         }
 
     }
@@ -508,10 +508,10 @@ class indexController extends Controller
             try{
                 Swift_Plus::destroy($verified->id);
             }catch(\Exception $e){
-                return response()->json(['success' => false, 'message' => "RT1"],400);    
+                return response()->json(['success' => false, 'message' => "RT1"],400);
             }
         }
-        
+
 
         return response()->json(['success' => true],200);
 

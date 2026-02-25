@@ -76,13 +76,13 @@
                 /* display:flex;
                 justify-content: center; */
             }
-      </style>  
+      </style>
     </head>
     <body>
 
         <div class = "logoContainer">
             <header>
-                <img src="https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png" alt="" width="200" />
+                <img src="https://apps.msya.gov.tt/images/msya-logo.png" alt="" width="200" />
             </header>
         </div>
 
@@ -97,14 +97,14 @@
 
         <div class = "thankYouContainer">
             <p>Thanks,</p>
-            <p>MYDNS TEAM</p>
+            <p>MSYA TEAM</p>
         </div>
 
         <hr class="lineContainer">
 
         <div class = "endNoteContainer">
             <header class = "endNoteLogo">
-               <img src="https://apps.mydns.gov.tt/images/MYDNS-Logo-Single.png" alt="" width="100" />
+               <img src="https://apps.msya.gov.tt/images/msya-logo.png" alt="" width="100" />
             </header>
             <p class="endNote">
                For any further information please contact our head office at (868) 628-6792
