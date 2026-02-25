@@ -105,7 +105,7 @@
 
 	<div class="bodyContainer">
 	  <p>Best Wishes,</p>
- 	  <p>MYDNS Team</p>
+ 	  <p>MSYA Team</p>
 
 
 	</div> 
